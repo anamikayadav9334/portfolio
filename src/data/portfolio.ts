@@ -10,8 +10,13 @@ import type { IconName } from "@/components/icons";
 /* ------------------------------------------------------------------ */
 
 export const site = {
-  // Update after deploying (or set NEXT_PUBLIC_SITE_URL in Vercel).
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://anamika-yadav.vercel.app",
+  // Public URL. Set NEXT_PUBLIC_SITE_URL in Vercel once you have a custom domain;
+  // otherwise Vercel's own production URL is used automatically.
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000"),
   title: "Anamika Yadav — Software & AI Engineer",
   description:
     "Portfolio of Anamika Yadav: software engineer building scalable backends, web apps, RAG systems and AI agents.",
