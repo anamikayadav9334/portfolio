@@ -200,7 +200,7 @@ export const experience: Experience[] = [
     role: "Product Engineer Intern: AI/LLM Engineering",
     company: "GetPost Labs",
     location: "Remote (Brisbane, Australia)",
-    dates: "May 2026 – Sep 2026",
+    dates: "May 2026 – Sept 2026",
     bullets: [
       "Designed an operational AI Cyber Policy Framework with an allow / contained / block decision rubric, so security and compliance teams make consistent, defensible calls on AI-driven cyber operations.",
       "Built the threat model, technical-controls specification, and enforcement playbook (logging, override authority, escalation paths) for real-world AI-in-the-loop use cases.",
