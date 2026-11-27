@@ -31,14 +31,17 @@ export const profile = {
     "Hi, I'm Anamika, a software engineer who loves the whole journey of building: listening closely to understand what's truly needed, finding the right way to solve it, and crafting it with care until it's ready. From scalable systems and clean interfaces to intelligent LLM-powered solutions, I build software that people enjoy using and can count on.",
   // Put the PDF at public/resume.pdf, then set this to "/resume.pdf". Empty = resume buttons hidden.
   resumeUrl: "",
-  // Put photos in public/photos/ and list them here, e.g. "/photos/photo-1.jpg".
-  // Empty = gold monogram placeholder slides.
-  photos: [] as string[],
-  photoAlt: "Photo of Anamika Yadav",
+  // Hero carousel photos (files in public/photos/). Empty array = gold monogram placeholders.
+  // `position` = CSS object-position, to keep the subject centred in the box.
+  photos: [
+    { src: "/photos/photo-1.jpg", alt: "Portrait of Anamika Yadav", position: "50% 30%" },
+    { src: "/photos/photo-2.jpg", alt: "Anamika Yadav at an ancient carved stone temple", position: "50% 45%" },
+    { src: "/photos/photo-3.jpg", alt: "A quiet tree-lined road at night under street lights", position: "50% 50%" },
+  ] as { src: string; alt: string; position?: string }[],
   links: {
     github: "https://github.com/anamikayadav9334",
-    linkedin: "", // TODO: LinkedIn profile URL
-    leetcode: "", // TODO: e.g. https://leetcode.com/u/<username>/
+    linkedin: "https://www.linkedin.com/in/anamika-yadav-1a078b294/",
+    leetcode: "https://leetcode.com/u/yellowblue/",
     email: "anamikayadav01234@gmail.com",
   },
 };

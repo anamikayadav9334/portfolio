@@ -68,8 +68,9 @@ export default function PhotoCarousel() {
         >
           {photos[i] ? (
             <Image
-              src={photos[i]}
-              alt={profile.photoAlt}
+              src={photos[i].src}
+              alt={photos[i].alt}
+              style={{ objectPosition: photos[i].position ?? "50% 50%" }}
               fill
               sizes="260px"
               preload={i === 0}
@@ -99,7 +100,7 @@ export default function PhotoCarousel() {
           >
             <TbChevronRight aria-hidden className="h-5 w-5" />
           </button>
-          <div className="absolute inset-x-0 bottom-2 flex justify-center gap-1">
+          <div className="absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-0.5 rounded-full bg-forest-bg/60 px-1.5 backdrop-blur">
             {Array.from({ length: count }, (_, i) => (
               <button
                 key={i}
@@ -111,7 +112,7 @@ export default function PhotoCarousel() {
               >
                 <span
                   className={`block h-2 rounded-full transition-all ${
-                    i === index ? "w-5 bg-gold" : "w-2 bg-forest-muted/60"
+                    i === index ? "w-5 bg-gold" : "w-2 bg-forest-text/70"
                   }`}
                 />
               </button>
