@@ -1,0 +1,323 @@
+/**
+ * ALL site content lives in this file.
+ * Edit text, links, projects, videos and certifications here — components only read from it.
+ * Empty strings ("") hide the related link/button or show a placeholder. Never break the layout.
+ */
+import type { IconName } from "@/components/icons";
+
+/* ------------------------------------------------------------------ */
+/* Site                                                                */
+/* ------------------------------------------------------------------ */
+
+export const site = {
+  // Update after deploying (or set NEXT_PUBLIC_SITE_URL in Vercel).
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://anamika-yadav.vercel.app",
+  title: "Anamika Yadav — Software & AI Engineer",
+  description:
+    "Portfolio of Anamika Yadav: software engineer building scalable backends, web apps, RAG systems and AI agents.",
+  repoUrl: "https://github.com/anamikayadav9334/portfolio",
+  year: "2026",
+};
+
+/* ------------------------------------------------------------------ */
+/* Profile / Hero                                                      */
+/* ------------------------------------------------------------------ */
+
+export const profile = {
+  name: "Anamika Yadav",
+  greeting: "Hi, my name is",
+  headline: "I build scalable software and AI-powered products.",
+  intro:
+    "Product Engineer intern at GetPost Labs and final-year IT student. I design and ship end-to-end systems, from FastAPI backends and React frontends to RAG pipelines and AI agents that hold up in production.",
+  // Put the PDF at public/resume.pdf, then set this to "/resume.pdf". Empty = resume buttons hidden.
+  resumeUrl: "",
+  // Put photos in public/photos/ and list them here, e.g. "/photos/photo-1.jpg".
+  // Empty = gold monogram placeholder slides.
+  photos: [] as string[],
+  photoAlt: "Photo of Anamika Yadav",
+  links: {
+    github: "https://github.com/anamikayadav9334",
+    linkedin: "", // TODO: LinkedIn profile URL
+    leetcode: "", // TODO: e.g. https://leetcode.com/u/<username>/
+    email: "anamikayadav01234@gmail.com",
+  },
+};
+
+/* ------------------------------------------------------------------ */
+/* Navigation & section titles                                         */
+/* ------------------------------------------------------------------ */
+
+export const sections = [
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills", number: "01", title: "Skills & tools" },
+  { id: "experience", label: "Experience", number: "02", title: "Where I've worked" },
+  { id: "projects", label: "Projects", number: "03", title: "Things I've built" },
+  { id: "achievements", label: "Achievements", number: "04", title: "Achievements & certifications" },
+  { id: "contact", label: "Contact", number: "05", title: "Contact" },
+] as const;
+
+export type SectionId = (typeof sections)[number]["id"];
+
+/* ------------------------------------------------------------------ */
+/* Skills                                                              */
+/* ------------------------------------------------------------------ */
+
+export type Skill = { name: string; icon: IconName };
+export type SkillGroup = { group: string; items: Skill[] };
+
+export const skills: SkillGroup[] = [
+  {
+    group: "Languages",
+    items: [
+      { name: "Python", icon: "python" },
+      { name: "JavaScript", icon: "javascript" },
+      { name: "TypeScript", icon: "typescript" },
+      { name: "SQL", icon: "sql" },
+      { name: "Bash", icon: "bash" },
+    ],
+  },
+  {
+    group: "Backend & web",
+    items: [
+      { name: "FastAPI", icon: "fastapi" },
+      { name: "React", icon: "react" },
+      { name: "Next.js", icon: "nextjs" },
+      { name: "Node.js", icon: "nodejs" },
+      { name: "PostgreSQL", icon: "postgresql" },
+      { name: "MongoDB", icon: "mongodb" },
+      { name: "WebSockets", icon: "websocket" },
+      { name: "REST APIs", icon: "api" },
+    ],
+  },
+  {
+    group: "AI / LLM",
+    items: [
+      { name: "LangChain", icon: "langchain" },
+      { name: "LlamaIndex", icon: "llama" },
+      { name: "RAG & GraphRAG", icon: "graph" },
+      { name: "Hybrid retrieval", icon: "search" },
+      { name: "Prompt engineering", icon: "prompt" },
+      { name: "Hallucination detection", icon: "shield" },
+      { name: "AI agents", icon: "robot" },
+    ],
+  },
+  {
+    group: "LLM APIs",
+    items: [
+      { name: "Anthropic Claude", icon: "claude" },
+      { name: "OpenAI", icon: "openai" },
+      { name: "Google Gemini", icon: "gemini" },
+      { name: "AWS Bedrock", icon: "aws" },
+      { name: "Hugging Face", icon: "huggingface" },
+      { name: "Ollama", icon: "ollama" },
+    ],
+  },
+  {
+    group: "Vector & graph DBs",
+    items: [
+      { name: "Qdrant", icon: "qdrant" },
+      { name: "Pinecone", icon: "vector" },
+      { name: "ChromaDB", icon: "database" },
+      { name: "Weaviate", icon: "vector" },
+      { name: "FAISS", icon: "meta" },
+      { name: "Neo4j", icon: "graph" },
+      { name: "Amazon Neptune", icon: "aws" },
+    ],
+  },
+  {
+    group: "Cloud & tools",
+    items: [
+      { name: "AWS (Bedrock, Lambda, S3, OpenSearch)", icon: "aws" },
+      { name: "Docker", icon: "docker" },
+      { name: "Git", icon: "git" },
+      { name: "GitHub Actions", icon: "githubactions" },
+      { name: "Vercel", icon: "vercel" },
+      { name: "Render", icon: "render" },
+    ],
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Experience (newest first)                                           */
+/* ------------------------------------------------------------------ */
+
+export type Experience = {
+  role: string;
+  company: string;
+  location: string;
+  dates: string;
+  bullets: string[];
+  tags: string[];
+  links?: { label: string; url: string }[]; // empty url = hidden
+};
+
+export const experience: Experience[] = [
+  {
+    role: "Product Engineer Intern: AI/LLM Engineering",
+    company: "GetPost Labs",
+    location: "Remote (Brisbane, Australia)",
+    dates: "May 2026 – Present",
+    bullets: [
+      "Designed an operational AI Cyber Policy Framework with an allow / contained / block decision rubric, so security and compliance teams make consistent, defensible calls on AI-driven cyber operations.",
+      "Built the threat model, technical-controls specification, and enforcement playbook (logging, override authority, escalation paths) for real-world AI-in-the-loop use cases.",
+      "Mapped the framework end-to-end to 6+ standards: NIST AI RMF, MITRE ATLAS, OWASP LLM Top 10, ISO 27001/42001, IT Act 2000, DPDP Act 2023.",
+      "Led an internal red-team exercise, documented findings, and presented them to stakeholders with an audit-dashboard mockup for ongoing compliance monitoring.",
+    ],
+    tags: ["AI Security", "Threat Modeling", "NIST AI RMF", "OWASP LLM Top 10", "Red Teaming"],
+    links: [{ label: "Framework", url: "" /* TODO: AI Cyber Policy Framework URL */ }],
+  },
+  {
+    role: "AI/LLM Engineer: Open Source Contributor",
+    company: "GetPost Labs",
+    location: "Remote (Brisbane, Australia)",
+    dates: "Feb 2026 – May 2026",
+    bullets: [
+      "Sole engineer for RegIntel, a 6-component GraphRAG pipeline across 6 financial regulators and 200+ regulatory documents, at ~952 ms end-to-end latency.",
+      "Designed hybrid retrieval: 1024-d Bedrock embeddings + HNSW ANN search (OpenSearch) + Neptune graph traversal + RRF fusion for deduplicated, cross-domain ranked results.",
+      "Built a DeBERTa NLI hallucination guard (entailment ≥ 0.75) with atomic claim-splitting and persona-specific prompt tuning.",
+    ],
+    tags: ["GraphRAG", "AWS Bedrock", "OpenSearch", "Neptune", "DeBERTa", "Python"],
+    links: [
+      { label: "Project", url: "https://getpostlabs.io/insights/regtel-home" },
+      { label: "Architecture", url: "https://getpostlabs.io/insights/regtel-part-3" },
+    ],
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Projects                                                            */
+/* ------------------------------------------------------------------ */
+
+export type Project = {
+  title: string;
+  oneLiner: string;
+  summary?: string; // optional extra paragraph (featured cards only)
+  highlights: string[]; // featured cards show these as bullets
+  tags: string[];
+  github?: string;
+  live?: string;
+  liveNote?: string; // e.g. "free hosting — first load may take ~30–60 s"
+  videoUrl?: string; // YouTube/Loom URL or /videos/x.mp4 — empty = "coming soon" placeholder
+  metric?: string; // highlighted badge, e.g. "4× precision vs CLIP"
+  featured?: boolean; // true = big card at the top
+};
+
+export const projects: Project[] = [
+  {
+    title: "Journey: Conversational Hotel-Booking AI Agent",
+    oneLiner:
+      "A grounded AI agent that books hotel stays through chat in English or Hinglish, by text, voice, or photo.",
+    summary:
+      "Finds a stay, quotes an exact price, holds the room for 24 hours, and takes a demo payment; staff monitor every conversation on an admin dashboard and can take over a chat.",
+    highlights: [
+      "LLM only understands and writes; a deterministic planner and 9 tools (search, availability, pricing, policies, holds, photo matching, human handoff) decide and compute.",
+      "Every reply is fact-checked against a FACTS block before sending (prices, names, availability, policies); regenerated once, then falls back to a safe template.",
+      "20 scripted eval conversations replayed in CI on every push; money stored as integer paise, dates in IST.",
+    ],
+    tags: ["FastAPI", "PostgreSQL (Neon)", "SQLAlchemy", "Gemini", "React", "TypeScript", "Vite", "Tailwind", "WebSockets", "Render"],
+    github: "https://github.com/anamikayadav9334/Journey",
+    live: "https://journey-sp0b.onrender.com",
+    liveNote: "Free hosting — first load may take ~30–60 s",
+    videoUrl: "",
+    featured: true,
+  },
+  {
+    title: "Multimodal Fashion Retrieval Engine",
+    oneLiner:
+      "Natural-language image search that understands what someone wears, where they are, and the vibe, and binds colours to the right garment.",
+    summary:
+      "Vanilla CLIP can't tell “a red tie and a white shirt” from “a white tie and a red shirt”. This engine can.",
+    highlights: [
+      "4× precision over vanilla CLIP: P@5 0.12 → 0.48, nDCG@10 0.47 → 0.80.",
+      "Hybrid recall (FashionSigLIP + caption embeddings + BM25 → RRF) re-ranked with garment-colour binding.",
+      "Garment detection (YOLOS-Fashionpedia), LAB k-means colour extraction, Florence-2 captions, indexed in Qdrant.",
+    ],
+    tags: ["Python", "PyTorch", "FashionSigLIP", "YOLOS", "Florence-2", "Qdrant", "BM25", "FastAPI", "Next.js", "Docker"],
+    github: "https://github.com/anamikayadav9334/multimodal-fashion-retrieval",
+    live: "https://anamikayadav9334.github.io/multimodal-fashion-retrieval/",
+    liveNote: "API on free tier — first search may take ~1 min",
+    videoUrl: "",
+    metric: "4× precision vs CLIP",
+    featured: true,
+  },
+  {
+    title: "RegIntel: Indian Financial Regulatory GraphRAG Engine",
+    oneLiner:
+      "GraphRAG over 6 regulators and 200+ documents with hybrid retrieval and an NLI hallucination guard, ~952 ms latency.",
+    highlights: [],
+    tags: ["GraphRAG", "AWS Bedrock", "OpenSearch", "Neptune"],
+    live: "https://getpostlabs.io/insights/regtel-home",
+    videoUrl: "",
+  },
+  {
+    title: "School AI Intelligence Agent: Offline RAG",
+    oneLiner:
+      "Fully offline, privacy-first RAG over 100+ school documents with cited answers and zero API cost.",
+    highlights: [],
+    tags: ["Python", "Ollama (Mistral 7B)", "ChromaDB", "nomic-embed-text", "FastAPI"],
+    github: "", // TODO: repo URL
+    videoUrl: "",
+  },
+  {
+    title: "AI Agent App-Audit Pipeline",
+    oneLiner:
+      "Agents audited 100 apps (auth methods, API surface, buildability) with 92% verified accuracy via multi-pass verification, plus a live dashboard; a week of manual research became an automated, auditable process.",
+    highlights: [],
+    tags: ["AI Agents", "Python", "Data Extraction"],
+    live: "", // TODO: link
+    videoUrl: "",
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Achievements & certifications (any number of items)                 */
+/* ------------------------------------------------------------------ */
+
+export type Achievement = {
+  icon: string; // emoji
+  title: string;
+  issuer: string;
+  date?: string;
+  url?: string; // "View credential" link — empty = hidden
+  linkLabel?: string; // defaults to "View credential"
+};
+
+export const achievements: Achievement[] = [
+  {
+    icon: "🏆",
+    title:
+      "Outstanding Performance Award: paper “Deepfake Detection via Generative Adversarial Networks (GAN)”",
+    issuer: "IEEE NCET-CSIT 2026",
+    date: "Apr 2026",
+  },
+  {
+    icon: "🛰️",
+    title: "Geodata Processing using Python & ML",
+    issuer: "ISRO / IIRS, Dehradun",
+    date: "Feb 2026",
+  },
+  {
+    icon: "🤖",
+    title: "Anthropic Certified: Claude API, Claude Code, MCP (10 courses)",
+    issuer: "Anthropic",
+    date: "", // TODO: date
+    url: "", // TODO: credential link
+  },
+  {
+    icon: "💻",
+    title: "400+ problems solved (Arrays, Strings, Dynamic Programming)",
+    issuer: "LeetCode",
+    url: profile.links.leetcode,
+    linkLabel: "View profile",
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Contact                                                             */
+/* ------------------------------------------------------------------ */
+
+export const contact = {
+  heading: "Let's build something together",
+  line: "Open to AI Engineer and Software Engineer roles. My inbox is always open.",
+  cta: "Say hello",
+};
