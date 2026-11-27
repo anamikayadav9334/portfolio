@@ -45,7 +45,14 @@ export default function Experience() {
                       </li>
                     ))}
                   </ul>
-                  <TagList tags={job.tags} className="mt-5" />
+                  {job.tags.length > 0 && (
+                    <div className="mt-5">
+                      <h4 className="mb-2 font-mono text-[13px] uppercase tracking-wider text-forest-muted">
+                        Skills used
+                      </h4>
+                      <TagList tags={job.tags} />
+                    </div>
+                  )}
                   {links.length > 0 && (
                     <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
                       {links.map((l) => (
