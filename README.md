@@ -29,7 +29,7 @@ Colours are defined only in [`tailwind.config.ts`](tailwind.config.ts) (`forest-
 ## Deploy (Vercel)
 
 1. Go to [vercel.com](https://vercel.com) → sign in with GitHub → **Add New → Project** → import `portfolio` → **Deploy** (Next.js is auto-detected).
-2. Rename the project in **Settings → General** for a clean URL (note: `anamika-yadav.vercel.app` is already taken by someone else — name it `anamikayadav` → `anamikayadav.vercel.app`, the URL printed on the resume).
+2. Rename the project in **Settings → General** for a clean URL (note: `anamika-yadav.vercel.app` is already taken by someone else — live at `portfolio-9y9s.vercel.app`; to use a nicer free subdomain, add it under Settings → Domains and update the resume link).
 3. The site uses Vercel's production URL automatically for SEO, sitemap and social previews. If you add a custom domain, set `NEXT_PUBLIC_SITE_URL` (e.g. `https://anamikayadav.dev`) in **Settings → Environment Variables** and redeploy.
 4. Every push to `main` auto-deploys; pull requests get preview URLs.
 5. **Custom domain (optional):** Vercel → Project → Settings → Domains → add e.g. `anamikayadav.dev` and set the DNS records shown. HTTPS is automatic.

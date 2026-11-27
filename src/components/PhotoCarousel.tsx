@@ -27,6 +27,18 @@ export default function PhotoCarousel() {
   const [paused, setPaused] = useState(false);
   const reduced = usePrefersReducedMotion();
   const touchX = useRef<number | null>(null);
+  // Only the first photo loads up front (it's the LCP image); the rest wait until the page has loaded.
+  const [loadRest, setLoadRest] = useState(false);
+
+  useEffect(() => {
+    const start = () => setLoadRest(true);
+    if (document.readyState === "complete") {
+      const t = setTimeout(start, 300);
+      return () => clearTimeout(t);
+    }
+    window.addEventListener("load", start, { once: true });
+    return () => window.removeEventListener("load", start);
+  }, []);
 
   const go = (delta: number) => setIndex((i) => (i + delta + count) % count);
 
@@ -66,17 +78,18 @@ export default function PhotoCarousel() {
           aria-roledescription="slide"
           aria-label={`${i + 1} of ${count}`}
         >
-          {photos[i] ? (
+          {photos[i] && (i === 0 || i === index || loadRest) ? (
             <Image
               src={photos[i].src}
               alt={photos[i].alt}
               style={{ objectPosition: photos[i].position ?? "50% 50%" }}
               fill
               sizes="260px"
-              preload={i === 0}
+              loading={i === 0 ? "eager" : "lazy"}
+              fetchPriority={i === 0 ? "high" : "low"}
               className="object-cover"
             />
-          ) : (
+          ) : photos[i] ? null : (
             <Placeholder variant={i} />
           )}
         </div>
