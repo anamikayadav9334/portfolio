@@ -285,7 +285,7 @@ export const projects: Project[] = [
     github: "https://github.com/anamikayadav9334/multimodal-fashion-retrieval",
     live: "https://anamikayadav9334.github.io/multimodal-fashion-retrieval/",
     liveNote: "API on free tier — first search may take ~1 min",
-    videoUrl: "",
+    videoUrl: "https://www.loom.com/share/635c85b624e34ccc902ab643c5909e47",
     metric: "4× precision vs CLIP",
     featured: true,
   },
