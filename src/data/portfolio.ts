@@ -34,12 +34,12 @@ export const profile = {
   headline: "Good software solves problems. Great software solves the right ones.",
   intro:
     "Hi, I'm Anamika, a software engineer who loves the whole journey of building: listening closely to understand what's truly needed, finding the right way to solve it, and crafting it with care until it's ready. From scalable systems and clean interfaces to intelligent LLM-powered solutions, I build software that people enjoy using and can count on.",
-  // Put the PDF at public/resume.pdf, then set this to "/resume.pdf". Empty = resume buttons hidden.
-  resumeUrl: "",
+  // PDF lives at public/resume.pdf. Empty = resume buttons hidden.
+  resumeUrl: "/resume.pdf",
   // Hero carousel photos (files in public/photos/). Empty array = gold monogram placeholders.
   // `position` = CSS object-position, to keep the subject centred in the box.
   photos: [
-    { src: "/photos/photo-1.jpg", alt: "Portrait of Anamika Yadav", position: "50% 30%" },
+    { src: "/photos/portrait.jpg", alt: "Portrait of Anamika Yadav", position: "50% 35%" },
     { src: "/photos/photo-2.jpg", alt: "Anamika Yadav at an ancient carved stone temple", position: "50% 45%" },
     { src: "/photos/photo-3.jpg", alt: "A quiet tree-lined road at night under street lights", position: "50% 50%" },
   ] as { src: string; alt: string; position?: string }[],
@@ -267,7 +267,7 @@ export const projects: Project[] = [
     github: "https://github.com/anamikayadav9334/Journey",
     live: "https://journey-sp0b.onrender.com",
     liveNote: "Free hosting — first load may take ~30–60 s",
-    videoUrl: "",
+    videoUrl: "https://www.loom.com/share/6a7379284fd544e092d0497818e0c978",
     featured: true,
   },
   {
