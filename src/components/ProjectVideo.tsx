@@ -54,10 +54,12 @@ function PlayBadge({ size = "md" }: { size?: "sm" | "md" }) {
  */
 export default function ProjectVideo({
   url,
+  poster,
   title,
   size = "md",
 }: {
   url?: string;
+  poster?: string;
   title: string;
   size?: "sm" | "md";
 }) {
@@ -82,6 +84,7 @@ export default function ProjectVideo({
           ref={videoRef}
           src={source.src}
           preload="none"
+          poster={poster}
           muted
           playsInline
           controls={active}
@@ -92,7 +95,7 @@ export default function ProjectVideo({
           <button
             type="button"
             aria-label={`Play ${title} demo video`}
-            className="absolute inset-0 flex items-center justify-center"
+            className="absolute inset-0 flex items-center justify-center bg-forest-bg/45 transition-colors hover:bg-forest-bg/25"
             onClick={() => {
               setActive(true);
               void videoRef.current?.play();

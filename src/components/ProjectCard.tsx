@@ -11,7 +11,7 @@ export function FeaturedProjectCard({ project }: { project: Project }) {
   const p = project;
   return (
     <article className={`${card} p-5 sm:p-6`}>
-      <ProjectVideo url={p.videoUrl} title={p.title} />
+      <ProjectVideo url={p.videoUrl} poster={p.videoPoster} title={p.title} />
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <span className="font-mono text-[13px] text-gold">Featured project</span>
         {p.metric && (
@@ -61,7 +61,7 @@ export function ProjectCard({ project }: { project: Project }) {
   const p = project;
   return (
     <article className={`${card} p-5`}>
-      <ProjectVideo url={p.videoUrl} title={p.title} size="sm" />
+      <ProjectVideo url={p.videoUrl} poster={p.videoPoster} title={p.title} size="sm" />
       <div className="mt-5 flex items-center justify-between">
         <TbFolder aria-hidden className="h-8 w-8 text-gold" />
         <div className="flex items-center gap-1">

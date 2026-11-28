@@ -39,9 +39,9 @@ export const profile = {
   // Hero carousel photos (files in public/photos/). Empty array = gold monogram placeholders.
   // `position` = CSS object-position, to keep the subject centred in the box.
   photos: [
-    { src: "/photos/portrait.jpg", alt: "Portrait of Anamika Yadav", position: "50% 35%" },
+    { src: "/photos/portrait-light.jpg", alt: "Portrait of Anamika Yadav", position: "50% 30%" },
     { src: "/photos/photo-2.jpg", alt: "Anamika Yadav at an ancient carved stone temple", position: "50% 45%" },
-    { src: "/photos/photo-3.jpg", alt: "A quiet tree-lined road at night under street lights", position: "50% 50%" },
+    { src: "/photos/hills.jpg", alt: "Misty green hills under a cloudy sky", position: "50% 60%" },
   ] as { src: string; alt: string; position?: string }[],
   links: {
     github: "https://github.com/anamikayadav9334",
@@ -247,6 +247,7 @@ export type Project = {
   live?: string;
   liveNote?: string; // e.g. "free hosting — first load may take ~30–60 s"
   videoUrl?: string; // YouTube/Loom URL or /videos/x.mp4 — empty = "coming soon" placeholder
+  videoPoster?: string; // optional cover image for a local /videos/x.mp4
   metric?: string; // highlighted badge, e.g. "4× precision vs CLIP"
   featured?: boolean; // true = big card at the top
 };
@@ -296,7 +297,8 @@ export const projects: Project[] = [
     highlights: [],
     tags: ["GraphRAG", "AWS Bedrock", "OpenSearch", "Neptune"],
     live: "https://getpostlabs.io/insights/regtel-home",
-    videoUrl: "",
+    videoUrl: "/videos/regintel-overview.mp4",
+    videoPoster: "/videos/regintel-overview.jpg",
   },
   {
     title: "School AI Intelligence Agent: Offline RAG",
@@ -305,7 +307,8 @@ export const projects: Project[] = [
     highlights: [],
     tags: ["Python", "Ollama (Mistral 7B)", "ChromaDB", "nomic-embed-text", "FastAPI"],
     github: "", // TODO: repo URL
-    videoUrl: "",
+    videoUrl: "/videos/school-overview.mp4",
+    videoPoster: "/videos/school-overview.jpg",
   },
   {
     title: "AI Agent App-Audit Pipeline",
@@ -314,7 +317,8 @@ export const projects: Project[] = [
     highlights: [],
     tags: ["AI Agents", "Python", "Data Extraction"],
     live: "", // TODO: link
-    videoUrl: "",
+    videoUrl: "/videos/audit-overview.mp4",
+    videoPoster: "/videos/audit-overview.jpg",
   },
 ];
 
