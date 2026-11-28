@@ -18,7 +18,7 @@ export default function Hero() {
         <h1 className="mt-3 text-4xl font-bold tracking-tight text-forest-text sm:text-5xl lg:text-6xl">
           {profile.name}
         </h1>
-        <p className="mt-3 text-2xl font-semibold leading-snug text-forest-muted sm:text-3xl lg:text-4xl">
+        <p className="mt-3 text-xl font-semibold leading-snug text-forest-muted sm:text-2xl lg:text-[28px]">
           {profile.headline}
         </p>
         <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-forest-muted">{profile.intro}</p>
