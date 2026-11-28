@@ -49,7 +49,8 @@ function PlayBadge({ size = "md" }: { size?: "sm" | "md" }) {
 /**
  * Video slot for a project card.
  * - empty url      → "Demo video coming soon" placeholder
- * - YouTube / Loom → click-to-load iframe (nothing heavy loads until clicked)
+ * - YouTube / Loom → click-to-load iframe (nothing heavy loads until clicked).
+ *                    Optional `poster` shows a cover image from the video before it's clicked.
  * - /videos/x.mp4  → muted <video preload="none">, plays on click
  */
 export default function ProjectVideo({
@@ -134,7 +135,16 @@ export default function ProjectVideo({
       aria-label={`Play ${title} demo video`}
       className={`${frame} group block`}
     >
-      {source.kind === "youtube" && (
+      {poster && (
+        <Image
+          src={poster}
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 560px, 100vw"
+          className="object-cover"
+        />
+      )}
+      {!poster && source.kind === "youtube" && (
         <Image
           src={`https://i.ytimg.com/vi/${source.id}/hqdefault.jpg`}
           alt=""
@@ -143,9 +153,14 @@ export default function ProjectVideo({
           className="object-cover opacity-70 transition-opacity group-hover:opacity-90"
         />
       )}
-      <span className="absolute inset-0 flex items-center justify-center">
+      <span
+        className={`absolute inset-0 flex items-center justify-center transition-colors ${
+          poster ? "bg-forest-bg/35 group-hover:bg-forest-bg/15" : ""
+        }`}
+      >
         <PlayBadge size={size} />
       </span>
     </button>
   );
 }
+

@@ -247,7 +247,7 @@ export type Project = {
   live?: string;
   liveNote?: string; // e.g. "free hosting — first load may take ~30–60 s"
   videoUrl?: string; // YouTube/Loom URL or /videos/x.mp4 — empty = "coming soon" placeholder
-  videoPoster?: string; // optional cover image for a local /videos/x.mp4
+  videoPoster?: string; // optional cover image shown before the video is played
   metric?: string; // highlighted badge, e.g. "4× precision vs CLIP"
   featured?: boolean; // true = big card at the top
 };
@@ -269,6 +269,7 @@ export const projects: Project[] = [
     live: "https://journey-sp0b.onrender.com",
     liveNote: "Free hosting — first load may take ~30–60 s",
     videoUrl: "https://www.loom.com/share/6a7379284fd544e092d0497818e0c978",
+    videoPoster: "/videos/journey-cover.jpg",
     featured: true,
   },
   {
@@ -287,6 +288,7 @@ export const projects: Project[] = [
     live: "https://anamikayadav9334.github.io/multimodal-fashion-retrieval/",
     liveNote: "API on free tier — first search may take ~1 min",
     videoUrl: "https://www.loom.com/share/635c85b624e34ccc902ab643c5909e47",
+    videoPoster: "/videos/fashion-cover.jpg",
     metric: "4× precision vs CLIP",
     featured: true,
   },
