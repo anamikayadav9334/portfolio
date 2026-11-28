@@ -309,8 +309,19 @@ export const projects: Project[] = [
     highlights: [],
     tags: ["Python", "Ollama (Mistral 7B)", "ChromaDB", "nomic-embed-text", "FastAPI"],
     github: "", // TODO: repo URL
-    videoUrl: "/videos/school-overview.mp4",
-    videoPoster: "/videos/school-overview.jpg",
+    videoUrl: "/videos/school-demo.mp4",
+    videoPoster: "/videos/school-cover.jpg",
+  },
+  {
+    title: "Spotify Support Agent: AI Customer-Support Triage",
+    oneLiner:
+      "Classifies a customer tweet into 8 intents, drafts a reply grounded in the 5 most similar past cases from 42,266 real Spotify support conversations, and decides whether to escalate to a human.",
+    highlights: [],
+    tags: ["Python", "Gemini", "RAG", "ChromaDB", "sentence-transformers", "Streamlit"],
+    github: "https://github.com/anamikayadav9334/spotify-support-agent",
+    metric: "90.5% escalation accuracy (201 real tweets)",
+    videoUrl: "/videos/spotify-demo.mp4",
+    videoPoster: "/videos/spotify-cover.jpg",
   },
   {
     title: "AI Agent App-Audit Pipeline",
