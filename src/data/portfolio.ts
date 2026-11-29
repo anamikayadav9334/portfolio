@@ -195,8 +195,11 @@ export type Experience = {
   company: string;
   location: string;
   dates: string;
+  project?: { title: string; oneLiner: string; problem?: string }; // optional headline project for the role
+  bulletsLabel?: string; // optional heading above the bullets, e.g. "What I built"
   bullets: string[];
-  tags: string[];
+  tags: string[]; // shown as "Skills used"
+  tech?: string[]; // optional "Tech" row (tools and libraries)
   links?: { label: string; url: string }[]; // empty url = hidden
 };
 
@@ -206,13 +209,22 @@ export const experience: Experience[] = [
     company: "GetPost Labs",
     location: "Remote (Brisbane, Australia)",
     dates: "May 2026 – Sept 2026",
+    project: {
+      title: "AI Cyber Policy Framework: from policy to enforcement",
+      oneLiner:
+        "A framework that tells security teams when an AI system should be allowed to act, contained, or blocked, mapped to 7 global and Indian standards.",
+      problem:
+        "Companies are deploying AI agents in security operations, but there is no consistent rule for when an AI action is safe. Decisions end up ad hoc and hard to defend in an audit.",
+    },
+    bulletsLabel: "What I built",
     bullets: [
-      "Designed an operational AI Cyber Policy Framework with an allow / contained / block decision rubric, so security and compliance teams make consistent, defensible calls on AI-driven cyber operations.",
-      "Built the threat model, technical-controls specification, and enforcement playbook (logging, override authority, escalation paths) for real-world AI-in-the-loop use cases.",
-      "Mapped the framework end-to-end to 6+ standards: NIST AI RMF, MITRE ATLAS, OWASP LLM Top 10, ISO 27001/42001, IT Act 2000, DPDP Act 2023.",
-      "Led an internal red-team exercise, documented findings, and presented them to stakeholders with an audit-dashboard mockup for ongoing compliance monitoring.",
+      "Decision rubric: allow / contain / block, with clear criteria for each.",
+      "Threat model covering AI-specific attacks (prompt injection, data poisoning, model misuse).",
+      "Controls specification and enforcement playbook: logging, who can override, how to escalate.",
+      "Standards crosswalk: one table mapping each control to NIST AI RMF, MITRE ATLAS, OWASP LLM Top 10, ISO 27001/42001, the IT Act, and the DPDP Act.",
     ],
     tags: ["AI Security", "Threat Modeling", "NIST AI RMF", "OWASP LLM Top 10", "Red Teaming"],
+    tech: ["Python", "FastAPI", "Presidio", "SQLite/PostgreSQL", "pytest", "Slack webhooks"],
     links: [{ label: "Framework", url: "" /* TODO: AI Cyber Policy Framework URL */ }],
   },
   {
