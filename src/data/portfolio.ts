@@ -320,7 +320,7 @@ export const projects: Project[] = [
       "Fully offline, privacy-first RAG over 100+ school documents with cited answers and zero API cost.",
     highlights: [],
     tags: ["Python", "Ollama (Mistral 7B)", "ChromaDB", "nomic-embed-text", "FastAPI"],
-    github: "", // TODO: repo URL
+    github: "https://github.com/anamikayadav9334/school_chatbot",
     videoUrl: "/videos/school-demo.mp4",
     videoPoster: "/videos/school-cover.jpg",
   },
