@@ -266,6 +266,24 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: "FinDoc: Private GST Invoice & Bill Checker",
+    oneLiner:
+      "Open-source, local-first app that reads GST invoices and bills (PDFs, scans, phone photos), checks every amount, GST rate, GSTIN and fee, and flags errors and duplicates.",
+    summary:
+      "Three privacy modes: Demo (fake bills), Private (local Ollama models, nothing leaves the computer) or your own paid API key. Exports Excel, PDF or a CA pack, and answers plain-English questions with the SQL shown.",
+    highlights: [
+      "Personal details (names, phones, emails, addresses) are masked with Presidio before any AI step and stored encrypted (AES-256-GCM) on the user's computer.",
+      "The AI only extracts fields; plain code checks totals, the GST rate for the date, the CGST/SGST vs IGST split, GSTIN validity, fees taxed twice, duplicates and unusual amounts.",
+      "Measured on 300 synthetic bills: 98.0% field accuracy, 98.3% of planted errors caught (178 of 181), 0 of 1,204 personal details sent to the AI; evals run on every PR and nightly.",
+    ],
+    tags: ["Python", "FastAPI", "React", "SQLAlchemy", "RapidOCR", "Presidio", "LiteLLM", "Ollama", "Docker"],
+    github: "https://github.com/anamikayadav9334/FinDoc",
+    metric: "98.3% errors caught",
+    videoUrl: "/videos/findoc-demo.mp4",
+    videoPoster: "/videos/findoc-cover.jpg",
+    featured: true,
+  },
+  {
     title: "Journey: Conversational Hotel-Booking AI Agent",
     oneLiner:
       "A grounded AI agent that books hotel stays through chat in English or Hinglish, by text, voice, or photo.",
