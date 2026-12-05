@@ -10,7 +10,7 @@ const card =
 export function FeaturedProjectCard({ project }: { project: Project }) {
   const p = project;
   return (
-    <article className={`${card} p-5 sm:p-6`}>
+    <article className={`${card} p-5`}>
       <ProjectVideo url={p.videoUrl} poster={p.videoPoster} title={p.title} />
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <span className="font-mono text-[13px] text-gold">Featured project</span>
@@ -20,7 +20,7 @@ export function FeaturedProjectCard({ project }: { project: Project }) {
           </span>
         )}
       </div>
-      <h3 className="mt-2 text-xl font-semibold text-forest-text sm:text-2xl">{p.title}</h3>
+      <h3 className="mt-2 text-xl font-semibold leading-snug text-forest-text">{p.title}</h3>
       <p className="mt-3 text-forest-text/90">{p.oneLiner}</p>
       {p.summary && <p className="mt-3 text-forest-muted">{p.summary}</p>}
       {p.highlights.length > 0 && (
