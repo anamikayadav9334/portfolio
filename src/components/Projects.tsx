@@ -25,9 +25,9 @@ export default function Projects() {
           <Reveal>
             <h3 className="mb-6 mt-16 text-center text-xl font-semibold text-forest-text">Other noteworthy projects</h3>
           </Reveal>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {others.map((p, i) => (
-              <Reveal key={p.title} delay={(i % 3) * 0.08}>
+              <Reveal key={p.title} delay={(i % 4) * 0.08}>
                 <ProjectCard project={p} />
               </Reveal>
             ))}
