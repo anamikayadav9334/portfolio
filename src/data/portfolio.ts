@@ -296,7 +296,7 @@ export const projects: Project[] = [
     ],
     tags: ["FastAPI", "PostgreSQL (Neon)", "SQLAlchemy", "Gemini", "React", "TypeScript", "Vite", "Tailwind", "WebSockets", "Render"],
     github: "https://github.com/anamikayadav9334/Journey",
-    live: "https://journey-sp0b.onrender.com",
+    live: "https://journey-yr4x.onrender.com",
     liveNote: "Free hosting — first load may take ~30–60 s",
     videoUrl: "https://www.loom.com/share/6a7379284fd544e092d0497818e0c978",
     videoPoster: "/videos/journey-cover.jpg",
