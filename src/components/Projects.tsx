@@ -12,7 +12,7 @@ export default function Projects() {
         <SectionHeading id="projects" />
       </Reveal>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
         {featured.map((p, i) => (
           <Reveal key={p.title} delay={i * 0.08}>
             <FeaturedProjectCard project={p} />

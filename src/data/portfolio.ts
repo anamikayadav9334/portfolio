@@ -323,6 +323,25 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    title: "Talent Market Scout: Human-in-the-Loop Hiring Agent",
+    oneLiner:
+      "A LangGraph agent that turns a hiring request like “Data Analyst, Bangalore” into a talent market brief: open jobs, pay, in-demand skills, and how hard the role will be to fill.",
+    summary:
+      "Searches real job postings on Adzuna across 19 countries. If a request is unclear, it pauses, asks up to three questions, and resumes from the same point.",
+    highlights: [
+      "The LLM plans, judges and writes; Python computes every number, and a sentence is kept only if its figures match exactly.",
+      "Widens the search up to twice when results are thin, then analyses up to 400 postings in parallel batches of 40.",
+      "Every insight shows its confidence level and how many postings back it, with an evidence table and a full decision trail.",
+    ],
+    tags: ["Python", "LangGraph", "LangChain", "Gemini", "Adzuna API", "Pydantic", "Streamlit", "Docker", "pytest"],
+    github: "https://github.com/anamikayadav9334/talent-market-scout",
+    live: "https://talent-market-scout-3gd6ep9fqcr3zhvotn2ntw.streamlit.app/",
+    liveNote: "Free hosting — may take ~1 min to wake up",
+    videoUrl: "https://www.loom.com/share/bb4617a2165b476489947100594fae0d",
+    videoPoster: "/videos/scout-cover.jpg",
+    featured: true,
+  },
+  {
     title: "RegIntel: Indian Financial Regulatory GraphRAG Engine",
     oneLiner:
       "GraphRAG over 6 regulators and 200+ documents with hybrid retrieval and an NLI hallucination guard, ~952 ms latency.",
